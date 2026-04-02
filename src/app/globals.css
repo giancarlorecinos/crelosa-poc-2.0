@@ -207,3 +207,67 @@ body {
   background: var(--neon-border);
   max-width: 80px;
 }
+
+/* ─── PNC660 Screen States ──────────────────────────────────── */
+
+/* Shared transition for screen children */
+#radio-screen > * {
+  transition: opacity 0.4s ease;
+}
+
+/* OFF: dark, faint power icon */
+#radio-screen.screen-off .screen-bg {
+  fill: #020202;
+}
+#radio-screen.screen-off .screen-content {
+  opacity: 0;
+}
+#radio-screen.screen-off .power-icon {
+  opacity: 1;
+}
+#radio-screen.screen-off .boot-overlay {
+  opacity: 0;
+}
+
+/* BOOT: scanline sweep + logo fade */
+#radio-screen.screen-boot .screen-bg {
+  fill: #030303;
+}
+#radio-screen.screen-boot .screen-content {
+  opacity: 0;
+}
+#radio-screen.screen-boot .boot-overlay {
+  opacity: 1;
+}
+
+/* ACTIVE: dispatch UI */
+#radio-screen.screen-active .screen-bg {
+  fill: #050505;
+}
+#radio-screen.screen-active .screen-content {
+  opacity: 1;
+}
+#radio-screen.screen-active .boot-overlay {
+  opacity: 0;
+}
+#radio-screen.screen-active .power-icon {
+  opacity: 0;
+}
+
+/* ─── PTT Vibration ─────────────────────────────────────────── */
+@keyframes pttVibrate {
+  0%, 100% { transform: translate(0, 0); }
+  10%      { transform: translate(-1px, 0.5px); }
+  20%      { transform: translate(1px, -0.5px); }
+  30%      { transform: translate(-0.5px, 1px); }
+  40%      { transform: translate(0.5px, -1px); }
+  50%      { transform: translate(-1px, 0); }
+  60%      { transform: translate(1px, 0.5px); }
+  70%      { transform: translate(0, -0.5px); }
+  80%      { transform: translate(-0.5px, 0); }
+  90%      { transform: translate(0.5px, 0.5px); }
+}
+
+.pnc660-vibrating {
+  animation: pttVibrate 0.3s linear;
+}

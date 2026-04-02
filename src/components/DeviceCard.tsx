@@ -15,6 +15,7 @@ import {
 import Image from "next/image";
 import { useRef } from "react";
 import type { Device } from "@/lib/devices";
+import PNC660Illustration from "@/components/PNC660Illustration";
 
 const ICON_MAP: Record<string, React.ComponentType<{ size?: number; style?: React.CSSProperties }>> = {
   Monitor,
@@ -104,14 +105,18 @@ export default function DeviceCard({ device, reversed = false }: DeviceCardProps
             {device.badge}
           </div>
 
-          <Image
-            src={device.image}
-            alt={`Hytera ${device.model}`}
-            width={320}
-            height={400}
-            className="relative z-[1] w-auto max-h-72 lg:max-h-full object-contain p-8"
-            priority
-          />
+          {device.model === "PNC660" ? (
+            <PNC660Illustration className="relative z-[1] w-full h-full p-4" />
+          ) : (
+            <Image
+              src={device.image}
+              alt={`Hytera ${device.model}`}
+              width={320}
+              height={400}
+              className="relative z-[1] w-auto max-h-72 lg:max-h-full object-contain p-8"
+              priority
+            />
+          )}
         </div>
 
         {/* ── Info panel ── */}
